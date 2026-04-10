@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jordi Amat — CV</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --text: #1f2937;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --heading: #111827;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --bg: #ffffff;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm 18mm;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 32px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+
+    /* Header */
+    .cv-header { margin-bottom: 24px; }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--heading);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .cv-subtitle {
+      font-size: 15px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .cv-contact {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .cv-contact a { color: var(--text-muted); }
+    .cv-contact a:hover { color: var(--accent); }
+    .cv-contact .sep { margin: 0 6px; color: var(--border); }
+
+    /* Sections */
+    .section {
+      margin-top: 22px;
+      page-break-inside: avoid;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    /* Profile */
+    .profile p {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .profile p + p { margin-top: 6px; }
+
+    /* Experience */
+    .role { margin-bottom: 16px; page-break-inside: avoid; }
+    .role:last-child { margin-bottom: 0; }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .role-title-line {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--heading);
+    }
+
+    .role-company {
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .role-type {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .role-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .role-bullets {
+      margin-top: 4px;
+      padding-left: 18px;
+    }
+
+    .role-bullets li {
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.55;
+      margin-bottom: 2px;
+    }
+
+    .role-stack {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .role-stack strong { color: var(--text-secondary); font-weight: 600; }
+
+    /* Core Stack */
+    .stack-line {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .stack-line strong {
+      color: var(--heading);
+      font-weight: 600;
+    }
+
+    .stack-also {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Education, Languages */
+    .edu-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .edu-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--heading);
+    }
+
+    .edu-school {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .edu-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .edu-thesis {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Testimonials */
+    .testimonial {
+      margin-bottom: 12px;
+      page-break-inside: avoid;
+    }
+
+    .testimonial blockquote {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .testimonial cite {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      font-style: normal;
+      color: var(--text-muted);
+    }
+
+    .testimonial cite strong {
+      color: var(--heading);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .cv-footer {
+      margin-top: 28px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cv-footer a { color: var(--accent); }
+
+    /* Print button - hidden in print */
+    .print-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 10px 20px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #1d4ed8; }
+
+    @media print {
+      body { padding: 0; max-width: 100%; }
+      .print-btn { display: none; }
+      a { color: var(--text); }
+      .section { margin-top: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cv-header">
+  <h1>Jordi Amat</h1>
+  <div class="cv-subtitle">Senior Full-Stack Engineer &middot; Product Lead &middot; Former CTO</div>
+  <div class="cv-contact">
+    +34 611 14 41 70<span class="sep">|</span>
+    <a href="mailto:jordi@jordiamat.com">jordi@jordiamat.com</a><span class="sep">|</span>
+    <a href="https://jordiamat.com">jordiamat.com</a><span class="sep">|</span>
+    <a href="https://linkedin.com/in/jcamat">linkedin.com/in/jcamat</a><span class="sep">|</span>
+    <a href="https://github.com/jcatalaamat">github.com/jcatalaamat</a><br>
+    Oaxaca, MX &middot; US/Mexico Timezone (CT) &middot; Remote
+  </div>
+</div>
+
+<div class="section profile">
+  <div class="section-title">Profile</div>
+  <p>Senior full-stack engineer and technical leader with 12+ years of production experience across startups, enterprise (PwC), and high-growth products. Former CTO. I've built and scaled mobile applications, web platforms, and cloud infrastructure from scratch to production.</p>
+  <p>Based in Mexico (US Central timezone). Looking for engineering and product roles at companies where I can own architecture decisions, ship reliably, and work with teams building meaningful products. Remote.</p>
+</div>
+
+<div class="section">
+  <div class="section-title">Core Stack</div>
+  <div class="stack-line">
+    <strong>React</strong> &middot; <strong>React Native</strong> &middot; <strong>TypeScript</strong> &middot; <strong>Node.js</strong> &middot; <strong>C# ASP.NET</strong> &middot; <strong>GraphQL</strong> &middot; <strong>REST APIs</strong> &middot; <strong>PostgreSQL</strong> &middot; <strong>MongoDB</strong> &middot; <strong>Docker</strong> &middot; <strong>Kubernetes</strong> &middot; <strong>CircleCI</strong> &middot; <strong>Supabase</strong> &middot; <strong>Next.js</strong> &middot; <strong>Expo</strong> &middot; <strong>tRPC</strong>
+  </div>
+  <div class="stack-also"><strong>Also:</strong> Redux, Styled Components, Material-UI, Tamagui, Solito, Jest, Cypress, Detox, RabbitMQ, EventSourcing, CQRS, DDD, TDD, SOLID, Agile/Scrum, GV Design Sprint, AWS</div>
+</div>
+
+<div class="section">
+  <div class="section-title">Experience</div>
+
+  <div class="role">
+    <div class="role-header">
+      <div class="role-title-line">Product Lead & Senior Full-Stack Engineer <span class="role-company">&mdash; Hostology</span> <span class="role-type">(Contract)</span></div>
+      <div class="role-meta">Sep 2023 &ndash; Apr 2025 &middot; London, UK &middot; Remote</div>
+    </div>
+    <ul class="role-bullets">
+      <li>Worked closely with the CTO as the senior technical counterpart, spanning product, architecture, and delivery.</li>
+      <li>Designed and built the frontend architecture (React + GraphQL) for a production SaaS event management platform.</li>
+      <li>Migrated core infrastructure to AWS, significantly improving uptime, scalability, and operational reliability.</li>
+      <li>Implemented CI/CD pipelines (CircleCI), reducing deployment time and release friction.</li>
+      <li>Co-led product development, translating roadmap and UX decisions into shipped features with strong test coverage.</li>
+    </ul>
+    <div class="role-stack"><strong>Stack:</strong> React, TypeScript, Node.js, GraphQL, C# ASP.NET, CircleCI, AWS</div>
+  </div>
+
+  <div class="role">
+    <div class="role-header">
+      <div class="role-title-line">Independent Developer <span class="role-company">&mdash; Freelance</span></div>
+      <div class="role-meta">2020 &ndash; 2023 &middot; Global</div>
+    </div>
+    <ul class="role-bullets">
+      <li>Built and maintained production web and mobile applications for international clients across multiple industries.</li>
+      <li>Hands-on technical practice building full-stack applications in the React Native ecosystem.</li>
+      <li>Coached and facilitated groups across multiple countries, developing leadership and communication skills.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role-header">
+      <div class="role-title-line">CTO & Sole Engineer <span class="role-company">&mdash; Tinto</span> <span class="role-type">(Contract)</span></div>
+      <div class="role-meta">Feb 2020 &ndash; Jul 2020 &middot; London, UK &middot; Remote</div>
+    </div>
+    <ul class="role-bullets">
+      <li>Acted as founding CTO and sole engineer for an early-stage wellness app supporting women in motherhood.</li>
+      <li>Built a React Native mobile application from scratch; designed and deployed the full backend and cloud infrastructure on AWS.</li>
+      <li>Delivered a production-ready MVP in under three months.</li>
+      <li>Mentored junior AI engineers; collaborated with CEO on product planning and feature roadmap.</li>
+    </ul>
+    <div class="role-stack"><strong>Stack:</strong> React Native, TypeScript, Redux, Detox, Jest, Node.js, Docker, AWS</div>
+  </div>
+
+  <div class="role">
+    <div class="role-header">
+      <div class="role-title-line">Senior Frontend Engineer <span class="role-company">&mdash; Just Insurance</span> <span class="role-type">(Contract)</span></div>
+      <div class="role-meta">Apr 2019 &ndash; Aug 2019 &middot; London, UK &middot; Hybrid</div>
+    </div>
+    <ul class="role-bullets">
+      <li>Built React Native mobile apps for pay-per-mile car insurance across iOS and Android.</li>
+      <li>Developed real-time vehicle tracking systems with GPS data processing and crash analytics.</li>
+      <li>Implemented CI/CD pipeline using CircleCI, fastlane, and Crashlytics; managed app store releases.</li>
+      <li>Led codebase migration and integration of Auth0, Sentry, and Firebase.</li>
+    </ul>
+    <div class="role-stack"><strong>Stack:</strong> React Native, TypeScript, Redux, Firebase, PostgreSQL, Heroku, CircleCI</div>
+  </div>
+
+  <div class="role">
+    <div class="role-header">
+      <div class="role-title-line">Frontend Lead & Full-Stack Engineer <span class="role-company">&mdash; Movebubble</span> <span class="role-type">(Full-Time)</span></div>
+      <div class="role-meta">Apr 2016 &ndash; Nov 2018 &middot; London, UK &middot; Hybrid</div>
+    </div>
+    <ul class="role-bullets">
+      <li>Progressed from full-stack developer to technical leadership role in a high-growth property startup.</li>
+      <li>Led development of Negotiator App (React Native) from prototype to core product &mdash; now a vital part of the business.</li>
+      <li>Built and maintained Renter app (React) and backend systems for the property rental platform.</li>
+      <li>Implemented rapid deployment pipeline, reducing release time to minutes.</li>
+      <li>Mentored junior developers in full-stack technologies; collaborated in GV Design Sprints.</li>
+    </ul>
+    <div class="role-stack"><strong>Stack:</strong> React Native, React, Node.js, TypeScript, GraphQL, C# ASP.NET, MongoDB, Cypress, Jest</div>
+  </div>
+
+  <div class="role">
+    <div class="role-header">
+      <div class="role-title-line">Backend Engineer <span class="role-company">&mdash; PwC (PricewaterhouseCoopers)</span> <span class="role-type">(Full-Time)</span></div>
+      <div class="role-meta">Dec 2014 &ndash; Apr 2016 &middot; London, UK &middot; On-site</div>
+    </div>
+    <ul class="role-bullets">
+      <li>Designed and built C# ASP.NET Web APIs for enterprise tax application systems.</li>
+      <li>Implemented ESB/SOA architecture with EventSourcing and RabbitMQ, optimising file processing performance.</li>
+      <li>Built employee tracking application using AngularJS, Web API, Entity Framework, and SQL Server.</li>
+      <li>Established CI pipeline with quality gates and automated deployments via Octopus Deploy.</li>
+    </ul>
+    <div class="role-stack"><strong>Stack:</strong> C# ASP.NET, JavaScript, PL/SQL, SQL Server, MongoDB, EventSourcing, RabbitMQ, TeamCity</div>
+  </div>
+
+  <div class="role">
+    <div class="role-header">
+      <div class="role-title-line">Backend Engineer <span class="role-company">&mdash; MRW</span> <span class="role-type">(Full-Time)</span></div>
+      <div class="role-meta">Jan 2013 &ndash; Nov 2014 &middot; Barcelona, Spain &middot; On-site</div>
+    </div>
+    <ul class="role-bullets">
+      <li>Implemented SOA with EventSourcing and CQRS patterns for package delivery management at scale.</li>
+      <li>Integrated 40+ autonomous components into a modular, scalable logistics application.</li>
+      <li>Applied Domain-Driven Design and Test-Driven Development under senior architecture mentorship.</li>
+    </ul>
+    <div class="role-stack"><strong>Stack:</strong> C# ASP.NET MVC, MongoDB, SQL Server, EventSourcing, CQRS, RabbitMQ, TeamCity</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Education</div>
+  <div class="edu-line">
+    <div>
+      <div class="edu-title">Bachelor's Degree in Computer Software Engineering</div>
+      <div class="edu-school">UPC &mdash; Polytechnic University of Catalonia, Barcelona School of Informatics (FIB)</div>
+      <div class="edu-thesis">Final thesis: Location-aware event platform with real-time geotagged social content, dynamic geospatial UI, and live map-based discovery.</div>
+    </div>
+    <div class="edu-meta">2009 &ndash; 2013</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Languages</div>
+  <p><strong>English</strong> (Proficient) &middot; <strong>Catalan</strong> (Native) &middot; <strong>Spanish</strong> (Native) &middot; <strong>French</strong> (Beginner)</p>
+</div>
+
+<div class="section">
+  <div class="section-title">What People Say</div>
+  <div class="testimonial">
+    <blockquote>"Jordi is an excellent developer and dedicated team member; hard-working and committed with an incredible capacity for learning new skills and technologies. In a very short time he took the Movebubble Agent App from a prototype to a fully functioning, cross-platform mobile app &mdash; now a vital part of the business. I can't recommend Jordi highly enough."</blockquote>
+    <cite>&mdash; <strong>Tom Allen</strong>, Technical Lead at NEVERBLAND (formerly Movebubble)</cite>
+  </div>
+  <div class="testimonial">
+    <blockquote>"His energy and enthusiasm for not only the brand, his colleagues but also the end users is what makes Jordi stand out. His close eye to detail and willingness to give and receive constructive feedback made him the perfect developer to work with. A true character and colleague!"</blockquote>
+    <cite>&mdash; <strong>Sunil Pithwa</strong>, Lead UX Consultant (formerly Movebubble)</cite>
+  </div>
+</div>
+
+<div class="cv-footer">
+  <a href="https://jordiamat.com">jordiamat.com</a> &middot; <a href="mailto:jordi@jordiamat.com">jordi@jordiamat.com</a> &middot; +34 611 14 41 70 &middot; Oaxaca, MX (CT timezone)
+</div>
+
+<button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+
+</body>
+</html>
