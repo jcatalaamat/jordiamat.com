@@ -1,548 +1,310 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jordi Amat — Senior Full-Stack Engineer</title>
-  <meta name="description" content="Senior full-stack engineer and technical leader with 15+ years building production systems across enterprise, startups, and high-growth products. React, TypeScript, Node.js, AWS. Former CTO. US/Mexico timezone, Remote.">
-  <meta name="author" content="Jordi Amat">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jordi Amat — your AI and technology partner</title>
+<meta name="description" content="I work with teachers, healers and schools to build what their work needs with AI: content from your teachings, tools, launches and your team's Claude. $2,500 a month, month to month.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wash: #E8EEF0;
+    --wash-deep: #DCE4E8;
+    --ink: #1F2B5E;
+    --ink-deep: #16204A;
+    --ink-soft: #4A5585;
+    --marigold: #F0A21B;
+    --leaf: #2F6B4F;
+    --paper: #F7F9FA;
+    --serif: "Young Serif", Georgia, serif;
+    --sans: "Figtree", system-ui, sans-serif;
+    --measure: 38rem;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--wash);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 var(--sans);
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; border-radius: 4px; }
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://jordiamat.com/">
-  <meta property="og:title" content="Jordi Amat — Senior Full-Stack Engineer">
-  <meta property="og:description" content="Senior full-stack engineer with 15+ years shipping production systems. React, TypeScript, Node.js, AWS. Former CTO. Open to senior/staff engineering and product roles.">
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
 
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary">
-  <meta property="twitter:title" content="Jordi Amat — Senior Full-Stack Engineer">
-  <meta property="twitter:description" content="Senior full-stack engineer with 15+ years shipping production systems. React, TypeScript, Node.js, AWS. Former CTO.">
+  /* nav */
+  .nav { display: flex; align-items: center; justify-content: space-between; padding-block: 1.5rem; gap: 1rem; }
+  .nav__name { font-family: var(--serif); font-size: 1.25rem; text-decoration: none; }
+  .nav__links { display: flex; gap: 1.5rem; align-items: center; font-weight: 500; font-size: .975rem; }
+  .nav__links a { text-decoration: none; }
+  .nav__links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  /* buttons */
+  .btn {
+    display: inline-block; font: 600 1rem/1 var(--sans); text-decoration: none;
+    padding: 1rem 1.5rem; border-radius: 999px; border: 2px solid var(--ink);
+  }
+  .btn--main { background: var(--marigold); border-color: var(--marigold); color: var(--ink-deep); }
+  .btn--main:hover { background: #F6B23E; border-color: #F6B23E; }
+  .btn--quiet { background: transparent; }
+  .btn--quiet:hover { background: var(--ink); color: var(--wash); }
 
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  /* hero */
+  .hero { padding-block: 4.5rem 5rem; }
+  .hero h1 {
+    font: 400 clamp(2.75rem, 7.2vw, 5.75rem)/1.02 var(--serif);
+    letter-spacing: -0.015em; margin: 0 0 1.75rem; max-width: 12ch;
+  }
+  .hero p { font-size: 1.25rem; max-width: var(--measure); margin: 0 0 2.25rem; color: var(--ink-soft); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 
-    :root {
-      --bg: #ffffff;
-      --surface: #f9fafb;
-      --border: #e5e7eb;
-      --border-light: #f3f4f6;
-      --text: #374151;
-      --text-secondary: #6b7280;
-      --text-tertiary: #9ca3af;
-      --heading: #111827;
-      --accent: #2563eb;
-      --accent-light: #eff6ff;
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-      --mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
-    }
+  /* section rhythm */
+  .block { padding-block: 4.5rem; }
+  .block h2 { font: 400 clamp(2rem, 4.2vw, 3rem)/1.1 var(--serif); margin: 0 0 1rem; max-width: 20ch; }
+  .lead { max-width: var(--measure); color: var(--ink-soft); margin: 0 0 2.5rem; font-size: 1.125rem; }
 
-    ::selection { background: #bfdbfe; color: var(--heading); }
+  /* recognition: the one interactive moment */
+  .familiar { background: var(--paper); border-radius: 28px; padding: 3rem clamp(1.5rem, 4vw, 3.5rem); }
+  .familiar ul { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: .75rem; max-width: 44rem; }
+  .tick {
+    position: relative; display: flex; gap: 1rem; align-items: flex-start; cursor: pointer;
+    padding: 1rem 1.25rem; border-radius: 16px; border: 2px solid var(--wash-deep);
+    font-size: 1.125rem; line-height: 1.45;
+  }
+  .tick input { position: absolute; opacity: 0; pointer-events: none; }
+  .tick__box {
+    flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; margin-top: .05rem;
+    border: 2px solid var(--ink); display: grid; place-items: center;
+  }
+  .tick__box svg { width: .9rem; height: .9rem; opacity: 0; }
+  .tick:has(input:checked) { border-color: var(--ink); background: var(--wash); }
+  .tick:has(input:checked) .tick__box { background: var(--ink); }
+  .tick:has(input:checked) .tick__box svg { opacity: 1; }
+  .tick:has(input:focus-visible) { outline: 3px solid var(--marigold); outline-offset: 3px; }
+  .familiar__answer { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+  .familiar__answer p { margin: 0; font-weight: 600; min-height: 1.6em; }
+  .familiar .btn--main[aria-disabled="true"] { background: var(--wash-deep); border-color: var(--wash-deep); color: var(--ink-soft); pointer-events: none; }
 
-    html { scroll-behavior: smooth; }
+  /* what we build */
+  .builds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 3.5rem; max-width: 56rem; }
+  .builds h3 { font: 400 1.5rem/1.2 var(--serif); margin: 0 0 .5rem; }
+  .builds p { margin: 0; color: var(--ink-soft); }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 15px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
+  /* prices */
+  .partner {
+    background: var(--ink-deep); color: var(--wash); border-radius: 28px;
+    padding: clamp(2rem, 5vw, 3.75rem); display: grid; gap: 2.5rem;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end;
+  }
+  .partner h3 { font: 400 clamp(1.75rem, 3vw, 2.25rem)/1.15 var(--serif); margin: 0 0 1rem; }
+  .partner__price { font: 400 clamp(3.5rem, 9vw, 6rem)/1 var(--serif); margin: 0; }
+  .partner__price small { font: 500 1.125rem/1 var(--sans); margin-left: .35rem; color: #B9C3E6; }
+  .partner__terms { margin: .75rem 0 2rem; color: #B9C3E6; }
+  .partner ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .7rem; }
+  .partner li { padding-left: 1.6rem; position: relative; }
+  .partner li::before { content: ""; position: absolute; left: 0; top: .6em; width: .6rem; height: .6rem; border-radius: 50%; background: var(--marigold); }
+  .partner .btn--main { margin-top: .5rem; }
+  .others { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3.5rem; margin-top: 2.5rem; max-width: 60rem; }
+  .others h3 { font: 600 1.125rem/1.3 var(--sans); margin: 0 0 .35rem; }
+  .others h3 span { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; margin-left: .4rem; }
+  .others p { margin: 0; color: var(--ink-soft); }
+  .others a { font-weight: 600; }
 
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+  /* how it starts — a real sequence */
+  .steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+  .steps li { counter-increment: step; }
+  .steps li::before {
+    content: counter(step); display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+    border-radius: 50%; border: 2px solid var(--ink); font: 400 1.25rem/1 var(--serif); margin-bottom: 1.25rem;
+  }
+  .steps h3 { font: 400 1.4rem/1.2 var(--serif); margin: 0 0 .5rem; }
+  .steps p { margin: 0; color: var(--ink-soft); }
 
-    .container {
-      max-width: 740px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+  /* about */
+  .about { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+  .about p { margin: 0 0 1.1rem; max-width: var(--measure); }
+  .quote { margin: 0; border-left: 4px solid var(--leaf); padding-left: 1.5rem; }
+  .quote p { font: 400 1.5rem/1.35 var(--serif); margin: 0 0 .9rem; }
+  .quote cite { font-style: normal; color: var(--ink-soft); }
 
-    /* header */
-    header { padding: 64px 0 0; }
+  /* closing */
+  .closing { padding-block: 5rem 6rem; }
+  .closing h2 { font: 400 clamp(2.25rem, 5vw, 3.75rem)/1.08 var(--serif); margin: 0 0 1.5rem; max-width: 16ch; }
 
-    .name {
-      font-size: 36px;
-      font-weight: 700;
-      color: var(--heading);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
+  footer { border-top: 2px solid var(--wash-deep); padding-block: 2rem 3rem; font-size: .95rem; color: var(--ink-soft); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
 
-    .title {
-      font-size: 16px;
-      color: var(--text-secondary);
-      margin-top: 6px;
-      font-weight: 400;
-    }
-
-    .links {
-      display: flex;
-      gap: 16px;
-      margin-top: 16px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .links a {
-      font-size: 14px;
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-    .links a:hover { color: var(--accent); text-decoration: none; }
-    .links a svg { width: 15px; height: 15px; flex-shrink: 0; }
-
-    .divider {
-      color: var(--border);
-      font-size: 14px;
-      user-select: none;
-    }
-
-    /* stats */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      margin-top: 40px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .stat {
-      background: var(--surface);
-      padding: 20px 16px;
-      text-align: center;
-    }
-
-    .stat-value {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--heading);
-      line-height: 1;
-      font-family: var(--sans);
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: var(--text-tertiary);
-      margin-top: 4px;
-      font-weight: 500;
-    }
-
-    /* sections */
-    section { margin-top: 48px; }
-
-    .section-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-tertiary);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 16px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    /* profile */
-    .profile p {
-      color: var(--text);
-      line-height: 1.7;
-      font-size: 15px;
-    }
-
-    .profile p + p { margin-top: 10px; }
-
-    .profile strong {
-      color: var(--heading);
-      font-weight: 600;
-    }
-
-    /* stack */
-    .stack-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .stack-group-title {
-      font-size: 12px;
-      color: var(--text-tertiary);
-      font-weight: 500;
-      margin-bottom: 6px;
-      text-transform: lowercase;
-    }
-
-    .stack-group-items {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .tag {
-      font-size: 13px;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 2px 9px;
-      border-radius: 5px;
-      font-weight: 500;
-      font-family: var(--mono);
-      font-size: 12px;
-    }
-
-    /* experience */
-    .role {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .role:last-child { border-bottom: none; }
-
-    .role-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .role-title {
-      font-size: 15px;
-      color: var(--heading);
-      font-weight: 600;
-    }
-
-    .role-company {
-      color: var(--text-secondary);
-      font-weight: 400;
-    }
-
-    .role-meta {
-      font-size: 13px;
-      color: var(--text-tertiary);
-      white-space: nowrap;
-      font-weight: 400;
-    }
-
-    .role-desc {
-      margin-top: 6px;
-      font-size: 14px;
-      color: var(--text);
-      line-height: 1.65;
-    }
-
-    .role-stack {
-      margin-top: 6px;
-      font-size: 12px;
-      color: var(--text-tertiary);
-      font-family: var(--mono);
-    }
-
-    /* education */
-    .edu {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .edu-title {
-      font-size: 15px;
-      color: var(--heading);
-      font-weight: 600;
-    }
-
-    .edu-meta {
-      font-size: 13px;
-      color: var(--text-tertiary);
-    }
-
-    .edu-school {
-      font-size: 14px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    /* cta */
-    .cta-section { text-align: center; margin-top: 48px; }
-
-    .cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 24px;
-      background: var(--accent);
-      border-radius: 8px;
-      color: #ffffff;
-      font-size: 14px;
-      font-family: var(--sans);
-      font-weight: 500;
-      transition: background 0.15s;
-      text-decoration: none;
-    }
-    .cta:hover { background: #1d4ed8; text-decoration: none; }
-    .cta svg { width: 16px; height: 16px; }
-
-    /* footer */
-    footer {
-      margin-top: 56px;
-      padding: 24px 0 48px;
-      border-top: 1px solid var(--border-light);
-      text-align: center;
-    }
-
-    footer p {
-      font-size: 13px;
-      color: var(--text-tertiary);
-    }
-
-    /* responsive */
-    @media (max-width: 640px) {
-      header { padding-top: 40px; }
-      .name { font-size: 28px; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .role-header { flex-direction: column; gap: 2px; }
-      .edu { flex-direction: column; gap: 2px; }
-      section { margin-top: 36px; }
-      .stack-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    /* print */
-    @media print {
-      body { font-size: 12px; }
-      .container { max-width: 100%; padding: 0; }
-      header { padding-top: 0; }
-      .stats { border: 1px solid #ddd; }
-      .stat { padding: 12px; }
-      .cta-section, footer { display: none; }
-      a { color: var(--text); }
-      section { margin-top: 24px; }
-      .role { padding: 10px 0; }
-    }
-  </style>
+  @media (max-width: 760px) {
+    .nav__links a:not(.nav__talk) { display: none; }
+    .hero { padding-block: 2.5rem 3.5rem; }
+    .block { padding-block: 3.25rem; }
+    .builds, .others, .steps, .about, .partner { grid-template-columns: 1fr; }
+    .builds, .steps { gap: 2rem; }
+    .about { gap: 2.5rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tick, .tick__box, .btn { transition: background-color .18s ease, border-color .18s ease, color .18s ease; }
+  }
+</style>
 </head>
 <body>
 
-<div class="container">
+<header class="wrap nav">
+  <a class="nav__name" href="#top">Jordi Amat</a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#prices">Prices</a>
+    <a href="https://jordiamat.com/engineer">Hiring an engineer</a>
+    <a class="btn btn--quiet nav__talk" href="https://calendly.com/byjordiamat/30min">Talk to me</a>
+  </nav>
+</header>
 
-  <header>
-    <h1 class="name">Jordi Amat</h1>
-    <p class="title">Senior Full-Stack Engineer &middot; Product Lead &middot; Former CTO</p>
-    <div class="links">
-      <a href="mailto:jordi@jordiamat.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        jordi@jordiamat.com
-      </a>
-      <span class="divider">|</span>
-      <a href="https://linkedin.com/in/jcamat" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        LinkedIn
-      </a>
-      <span class="divider">|</span>
-      <a href="https://github.com/jcatalaamat" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-        GitHub
-      </a>
-      <span class="divider">|</span>
-      <a href="/Jordi_Amat_CV_2026.pdf" target="_blank">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-        Download CV
-      </a>
+<main id="top">
+  <section class="wrap hero">
+    <h1>Your AI and technology partner.</h1>
+    <p>I work with teachers, healers and schools. I learn how your work runs, see what AI can take off your plate, and build it with you every month.</p>
+    <div class="hero__actions">
+      <a class="btn btn--main" href="https://calendly.com/byjordiamat/30min">Book a free 30-minute call</a>
+      <a class="btn btn--quiet" href="#prices">See prices</a>
     </div>
-  </header>
+  </section>
 
-  <div class="stats">
-    <div class="stat">
-      <div class="stat-value">15+</div>
-      <div class="stat-label">Years in Production</div>
+  <section class="wrap block" aria-labelledby="familiar-title">
+    <div class="familiar">
+      <h2 id="familiar-title">Sound familiar?</h2>
+      <ul>
+        <li><label class="tick"><input type="checkbox"><span class="tick__box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#F0A21B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Your teaching keeps growing, and the tech behind it is held together by you.</span></label></li>
+        <li><label class="tick"><input type="checkbox"><span class="tick__box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#F0A21B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>You have hours of classes and talks, and almost none of it reaches your students between sessions.</span></label></li>
+        <li><label class="tick"><input type="checkbox"><span class="tick__box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#F0A21B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>You know AI could help, but not where to start, and you'd rather teach than learn another tool.</span></label></li>
+        <li><label class="tick"><input type="checkbox"><span class="tick__box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#F0A21B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>There's a launch, a membership or an app you've wanted for a year, and nobody to build it.</span></label></li>
+      </ul>
+      <div class="familiar__answer">
+        <a class="btn btn--main" id="familiar-cta" href="https://calendly.com/byjordiamat/30min" aria-disabled="true" tabindex="-1">Talk to me about it</a>
+        <p id="familiar-msg" aria-live="polite">Tick what sounds like you.</p>
+      </div>
     </div>
-    <div class="stat">
-      <div class="stat-value">40+</div>
-      <div class="stat-label">Production Services</div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="build-title">
+    <h2 id="build-title">What we build together</h2>
+    <p class="lead">Each month we pick what matters most and I build it. Everything I make is yours to keep.</p>
+    <div class="builds">
+      <div>
+        <h3>Content from your teaching</h3>
+        <p>Your classes and talks turned into posts, reels and a newsletter, in your words and your look.</p>
+      </div>
+      <div>
+        <h3>Tools that run themselves</h3>
+        <p>Enrolment, booking, payments and follow-ups connected, so nothing gets typed twice.</p>
+      </div>
+      <div>
+        <h3>Your team's Claude</h3>
+        <p>Claude set up with your voice, your offers and your students, and your team shown how to use it.</p>
+      </div>
+      <div>
+        <h3>What's next</h3>
+        <p>The membership, launch, app or teachings library you've been putting off.</p>
+      </div>
     </div>
-    <div class="stat">
-      <div class="stat-value">80+</div>
-      <div class="stat-label">Repositories</div>
+  </section>
+
+  <section class="wrap block" id="prices" aria-labelledby="prices-title">
+    <h2 id="prices-title">Prices</h2>
+    <p class="lead">One price for everyone. No long contracts.</p>
+    <div class="partner">
+      <div>
+        <h3>AI partner</h3>
+        <p class="partner__price">$2,500<small>a month</small></p>
+        <p class="partner__terms">Month to month. Month one always ends with something built that you keep, even if you stop.</p>
+        <a class="btn btn--main" href="https://calendly.com/byjordiamat/30min">Book a free 30-minute call</a>
+      </div>
+      <ul>
+        <li>About a day a week of my time, building with you</li>
+        <li>A short call every week to set what comes next</li>
+        <li>WhatsApp in between, whenever you need me</li>
+        <li>For teachers and schools already selling courses, trainings, retreats or memberships</li>
+      </ul>
     </div>
-    <div class="stat">
-      <div class="stat-value">6</div>
-      <div class="stat-label">Companies</div>
+    <div class="others">
+      <div>
+        <h3>Need one thing built?<span>from $1,500</span></h3>
+        <p>A website, an enrolment system, an AI assistant or one workflow. Fixed scope and price, written down before we start. <a href="mailto:jordi@jordiamat.com?subject=One%20thing%20built">Tell me what you need</a></p>
+      </div>
+      <div>
+        <h3>Larger organisation?<span>from $4,000 a month</span></h3>
+        <p>For schools and institutes with several projects moving at once. <a href="mailto:jordi@jordiamat.com?subject=Strategic%20partnership">Write to me</a></p>
+      </div>
     </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="start-title">
+    <h2 id="start-title">How we start</h2>
+    <ol class="steps">
+      <li>
+        <h3>A conversation</h3>
+        <p>30 minutes about your work and what's getting in the way. Free, and no pitch.</p>
+      </li>
+      <li>
+        <h3>A one-page plan</h3>
+        <p>The same day, in writing: what I'd build first, and the price.</p>
+      </li>
+      <li>
+        <h3>We build</h3>
+        <p>We start that week. By the end of the month you have something working.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap block" aria-labelledby="about-title">
+    <div class="about">
+      <div>
+        <h2 id="about-title">About me</h2>
+        <p>I'm Jordi. I've spent 13 years building software for startups in London and Barcelona, including as the only in-house engineer at an app for new mothers.</p>
+        <p>I also trained as a Kundalini Yoga teacher and have lived in intentional communities. I build for the world I'm part of, and I share how I work openly.</p>
+      </div>
+      <blockquote class="quote">
+        <p>“Always willing to take on a requirement or feature and own it from start to finish.”</p>
+        <cite>Mark Somerfield, CTO, Hostology</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="wrap closing" aria-labelledby="close-title">
+    <h2 id="close-title">Tell me about your work.</h2>
+    <a class="btn btn--main" href="https://calendly.com/byjordiamat/30min">Book a free 30-minute call</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Jordi Amat, <a href="mailto:jordi@jordiamat.com">jordi@jordiamat.com</a></span>
+    <nav aria-label="Elsewhere">
+      <a href="https://jordiamat.com/engineer">Hiring an engineer</a>
+      <a href="https://www.linkedin.com/in/byjordiamat/">LinkedIn</a>
+      <a href="https://www.instagram.com/byjordiamat/">Instagram</a>
+    </nav>
   </div>
+</footer>
 
-  <section class="profile">
-    <div class="section-title">About</div>
-    <p>
-      <strong>Senior full-stack engineer and technical leader</strong> with production experience across enterprise, startups, and high-growth products. Former CTO. I've built and scaled mobile applications, web platforms, and cloud infrastructure from scratch to production.
-    </p>
-    <p>
-      Strong track record spanning <strong>PricewaterhouseCoopers</strong>, property-tech startups, SaaS event management platforms, and early-stage products taken from zero to market. I own the full stack &mdash; from <strong>React Native</strong> mobile apps to <strong>AWS</strong> infrastructure, from <strong>GraphQL</strong> API design to <strong>CI/CD</strong> pipelines and release management.
-    </p>
-    <p>
-      Based in Mexico (US Central timezone). Open to senior or staff engineering and product roles where I can own architecture decisions, ship reliably, and work with teams building meaningful products. Remote.
-    </p>
-  </section>
-
-  <section>
-    <div class="section-title">Core Stack</div>
-    <div class="stack-grid">
-      <div>
-        <div class="stack-group-title">frontend</div>
-        <div class="stack-group-items">
-          <span class="tag">React</span>
-          <span class="tag">React Native</span>
-          <span class="tag">TypeScript</span>
-          <span class="tag">Next.js</span>
-        </div>
-      </div>
-      <div>
-        <div class="stack-group-title">backend</div>
-        <div class="stack-group-items">
-          <span class="tag">Node.js</span>
-          <span class="tag">C# / .NET</span>
-          <span class="tag">GraphQL</span>
-          <span class="tag">REST</span>
-        </div>
-      </div>
-      <div>
-        <div class="stack-group-title">data</div>
-        <div class="stack-group-items">
-          <span class="tag">PostgreSQL</span>
-          <span class="tag">MongoDB</span>
-          <span class="tag">SQL Server</span>
-          <span class="tag">Supabase</span>
-        </div>
-      </div>
-      <div>
-        <div class="stack-group-title">infrastructure</div>
-        <div class="stack-group-items">
-          <span class="tag">AWS</span>
-          <span class="tag">Docker</span>
-          <span class="tag">Kubernetes</span>
-          <span class="tag">CircleCI</span>
-        </div>
-      </div>
-      <div>
-        <div class="stack-group-title">architecture</div>
-        <div class="stack-group-items">
-          <span class="tag">EventSourcing</span>
-          <span class="tag">CQRS</span>
-          <span class="tag">DDD</span>
-          <span class="tag">RabbitMQ</span>
-        </div>
-      </div>
-      <div>
-        <div class="stack-group-title">mobile & testing</div>
-        <div class="stack-group-items">
-          <span class="tag">Expo</span>
-          <span class="tag">Detox</span>
-          <span class="tag">Jest</span>
-          <span class="tag">Cypress</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-title">Experience</div>
-
-    <div class="role">
-      <div class="role-header">
-        <div class="role-title">Product Lead & Senior Full-Stack Engineer <span class="role-company">&mdash; Hostology</span></div>
-        <div class="role-meta">Sep 2023 &ndash; Apr 2025</div>
-      </div>
-      <div class="role-desc">Worked as the senior technical counterpart to the CTO on a production SaaS event management platform. Designed and built the frontend architecture (React + GraphQL), migrated core infrastructure to AWS, implemented CI/CD pipelines with CircleCI, and co-led product development &mdash; translating roadmap decisions into shipped features with strong test coverage.</div>
-      <div class="role-stack">React &middot; TypeScript &middot; Node.js &middot; GraphQL &middot; C# ASP.NET &middot; CircleCI &middot; AWS</div>
-    </div>
-
-    <div class="role">
-      <div class="role-header">
-        <div class="role-title">CTO & Sole Engineer <span class="role-company">&mdash; Tinto</span></div>
-        <div class="role-meta">Feb 2020 &ndash; Jul 2020</div>
-      </div>
-      <div class="role-desc">Founding CTO for an early-stage wellness startup. Built a React Native mobile application from scratch &mdash; designed and deployed the full backend and cloud infrastructure on AWS. Delivered a production-ready MVP in under three months. Mentored junior engineers on product planning and technical decision-making.</div>
-      <div class="role-stack">React Native &middot; TypeScript &middot; Redux &middot; Detox &middot; Jest &middot; Node.js &middot; Docker &middot; AWS</div>
-    </div>
-
-    <div class="role">
-      <div class="role-header">
-        <div class="role-title">Senior Frontend Engineer <span class="role-company">&mdash; Just Insurance</span></div>
-        <div class="role-meta">Apr 2019 &ndash; Aug 2019</div>
-      </div>
-      <div class="role-desc">Built React Native mobile apps for pay-per-mile car insurance across iOS and Android. Developed real-time vehicle tracking systems with GPS data processing and crash analytics. Implemented CI/CD pipeline using CircleCI and Fastlane, managed app store releases, and led codebase migration integrating Auth0, Sentry, and Firebase.</div>
-      <div class="role-stack">React Native &middot; TypeScript &middot; Redux &middot; Firebase &middot; PostgreSQL &middot; Heroku &middot; CircleCI</div>
-    </div>
-
-    <div class="role">
-      <div class="role-header">
-        <div class="role-title">Frontend Lead & Full-Stack Engineer <span class="role-company">&mdash; Movebubble</span></div>
-        <div class="role-meta">Apr 2016 &ndash; Nov 2018</div>
-      </div>
-      <div class="role-desc">Progressed from full-stack developer to technical leadership in a high-growth property-tech startup. Led development of the Negotiator App (React Native) from prototype to core product. Built and maintained the Renter platform (React + C# backend). Implemented rapid deployment pipeline reducing release time to minutes. Mentored junior developers and collaborated in GV Design Sprints.</div>
-      <div class="role-stack">React Native &middot; React &middot; Node.js &middot; TypeScript &middot; GraphQL &middot; C# ASP.NET &middot; MongoDB &middot; Cypress</div>
-    </div>
-
-    <div class="role">
-      <div class="role-header">
-        <div class="role-title">Backend Engineer <span class="role-company">&mdash; PricewaterhouseCoopers</span></div>
-        <div class="role-meta">Dec 2014 &ndash; Apr 2016</div>
-      </div>
-      <div class="role-desc">Designed and built C# ASP.NET Web APIs for enterprise tax application systems. Implemented ESB/SOA architecture with EventSourcing and RabbitMQ, optimising file processing performance. Built employee tracking applications using AngularJS, Web API, Entity Framework, and SQL Server. Established CI pipeline with quality gates and automated deployments via Octopus Deploy.</div>
-      <div class="role-stack">C# ASP.NET &middot; SQL Server &middot; MongoDB &middot; EventSourcing &middot; RabbitMQ &middot; TeamCity</div>
-    </div>
-
-    <div class="role">
-      <div class="role-header">
-        <div class="role-title">Backend Engineer <span class="role-company">&mdash; MRW</span></div>
-        <div class="role-meta">Jan 2013 &ndash; Nov 2014</div>
-      </div>
-      <div class="role-desc">Implemented SOA with EventSourcing and CQRS patterns for package delivery management at scale. Integrated 40+ autonomous components into a modular, scalable logistics application. Applied Domain-Driven Design and Test-Driven Development under senior architecture mentorship.</div>
-      <div class="role-stack">C# ASP.NET MVC &middot; MongoDB &middot; SQL Server &middot; EventSourcing &middot; CQRS &middot; RabbitMQ</div>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-title">Education</div>
-    <div class="edu">
-      <div>
-        <div class="edu-title">Bachelor's Degree in Computer Software Engineering</div>
-        <div class="edu-school">UPC &mdash; Polytechnic University of Catalonia, Barcelona School of Informatics (FIB)</div>
-      </div>
-      <div class="edu-meta">2009 &ndash; 2013</div>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-title">Languages</div>
-    <p style="font-size: 14px;">
-      <strong>English</strong> (proficient) &middot; <strong>Catalan</strong> (native) &middot; <strong>Spanish</strong> (native) &middot; <strong>French</strong> (beginner)
-    </p>
-  </section>
-
-  <div class="cta-section">
-    <a href="mailto:jordi@jordiamat.com" class="cta">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-      Get in Touch
-    </a>
-  </div>
-
-  <footer>
-    <p>Oaxaca, Mexico &middot; US/Mexico Timezone (CT) &middot; Remote</p>
-  </footer>
-
-</div>
-
+<script>
+  (function () {
+    var boxes = document.querySelectorAll('.familiar input[type="checkbox"]');
+    var cta = document.getElementById('familiar-cta');
+    var msg = document.getElementById('familiar-msg');
+    var lines = ['Tick what sounds like you.', 'That one is common. Let’s talk.', 'Two of them. That’s what I build for.', 'Three. You’re who I work with.', 'All four. Let’s talk this week.'];
+    function update() {
+      var n = 0;
+      boxes.forEach(function (b) { if (b.checked) n++; });
+      msg.textContent = lines[n];
+      if (n > 0) { cta.removeAttribute('aria-disabled'); cta.removeAttribute('tabindex'); }
+      else { cta.setAttribute('aria-disabled', 'true'); cta.setAttribute('tabindex', '-1'); }
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', update); });
+  })();
+</script>
 </body>
 </html>
